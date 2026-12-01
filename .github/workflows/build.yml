@@ -1,0 +1,33 @@
+# Builds the installers on real macOS and Windows machines (free on GitHub).
+# Runs on every push to main and when started by hand from the Actions tab.
+# The finished installers are attached to each run under "Artifacts".
+name: Build installers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  make:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest # Apple Silicon runner -> .dmg + .zip
+            name: macos-arm64
+          - os: windows-latest # x64 runner -> Setup.exe (Squirrel)
+            name: windows-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-control-${{ matrix.name }}
+          path: out/make/**/*

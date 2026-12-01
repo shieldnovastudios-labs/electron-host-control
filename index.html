@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Only our own scripts and styles may run in this window. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Host Control</title>
+  </head>
+  <body>
+    <main>
+      <section class="status-panel" aria-live="polite">
+        <span id="status-dot" class="dot" data-state="stopped"></span>
+        <div>
+          <div id="status-text" class="status-text">Status: …</div>
+          <div id="status-time" class="status-time"></div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="btn-start" class="primary">Start</button>
+        <button id="btn-stop">Stop</button>
+        <button id="btn-status">Status</button>
+      </div>
+    </main>
+
+    <footer>Public IP: <span id="public-ip">…</span></footer>
+    <script type="module" src="/src/renderer.ts"></script>
+  </body>
+</html>
